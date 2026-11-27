@@ -57,11 +57,15 @@ function getLocalIpv4Urls(portNum) {
   return urls;
 }
 
-app.listen(port, host, () => {
-  console.log(`GenGov AI V3 API listening on http://127.0.0.1:${port} (host: ${host})`);
-  const lanUrls = getLocalIpv4Urls(port);
-  if (lanUrls.length > 0) {
-    console.log(`Mobile LAN API URL(s): ${lanUrls.join(', ')}`);
-  }
-  console.log(`Database: Supabase (users_new, queries_new)`);
-});
+if (process.env.NODE_ENV !== 'production' || !process.env.VERCEL) {
+  app.listen(port, host, () => {
+    console.log(`GenGov AI V3 API listening on http://127.0.0.1:${port} (host: ${host})`);
+    const lanUrls = getLocalIpv4Urls(port);
+    if (lanUrls.length > 0) {
+      console.log(`Mobile LAN API URL(s): ${lanUrls.join(', ')}`);
+    }
+    console.log(`Database: Supabase (users_new, queries_new)`);
+  });
+}
+
+export default app;
