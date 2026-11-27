@@ -1,0 +1,19 @@
+{
+  "name": "GenGov AI — Citizen Portal & Civic Suite",
+  "short_name": "GenGov AI",
+  "description": "Multilingual AI Citizen Services, Welfare Schemes, Municipal Grievances & Request Tracking",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0d2624",
+  "theme_color": "#143d3b",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
+

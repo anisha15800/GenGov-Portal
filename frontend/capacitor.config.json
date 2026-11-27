@@ -1,0 +1,15 @@
+{
+  "appId": "com.gengov.ai",
+  "appName": "GenGov AI",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "http",
+    "cleartext": true
+  },
+  "android": {
+    "path": "../android",
+    "allowMixedContent": true,
+    "backgroundColor": "#143d3b"
+  }
+}
+
