@@ -107,7 +107,13 @@ export function installApiFetchInterceptor() {
         return res;
       } catch (err) {
         if (isNativeMobileApp()) {
-          const candidates = ['http://127.0.0.1:5050', 'http://10.246.190.179:5050', 'http://10.0.2.2:5050'];
+          const cloudUrl = import.meta.env?.VITE_API_BASE_URL;
+          const candidates = [
+            ...(cloudUrl ? [normalizeApiBaseUrl(cloudUrl)] : []),
+            'http://127.0.0.1:5050',
+            'http://10.246.190.179:5050',
+            'http://10.0.2.2:5050',
+          ];
           for (const alt of candidates) {
             const altUrl = `${alt}${input}`;
             if (altUrl !== primaryUrl) {
@@ -134,7 +140,13 @@ export function installApiFetchInterceptor() {
             return await originalFetch(new Request(targetUrl, input), init);
           } catch (err) {
             if (isNativeMobileApp()) {
-              const candidates = ['http://127.0.0.1:5050', 'http://10.246.190.179:5050', 'http://10.0.2.2:5050'];
+              const cloudUrl = import.meta.env?.VITE_API_BASE_URL;
+              const candidates = [
+                ...(cloudUrl ? [normalizeApiBaseUrl(cloudUrl)] : []),
+                'http://127.0.0.1:5050',
+                'http://10.246.190.179:5050',
+                'http://10.0.2.2:5050',
+              ];
               for (const alt of candidates) {
                 const altUrl = `${alt}${parsed.pathname}${parsed.search}`;
                 if (altUrl !== targetUrl) {
