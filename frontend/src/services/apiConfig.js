@@ -55,7 +55,7 @@ export function getApiBaseUrl() {
   }
 
   if (isNativeMobileApp()) {
-    return 'http://127.0.0.1:5050';
+    return 'https://gen-gov-portal.vercel.app';
   }
 
   return '';

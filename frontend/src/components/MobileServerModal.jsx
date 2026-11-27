@@ -97,16 +97,14 @@ export default function MobileServerModal({ isOpen, onClose, onSaved }) {
 
           <div className="mobile-server-presets">
             <span className="preset-label">Quick Presets:</span>
-            {import.meta.env?.VITE_API_BASE_URL && (
-              <button
-                type="button"
-                className="preset-chip active-preset"
-                style={{ background: '#1e40af', color: '#ffffff', borderColor: '#1e40af' }}
-                onClick={() => applyPreset(import.meta.env.VITE_API_BASE_URL)}
-              >
-                Vercel Cloud Production
-              </button>
-            )}
+            <button
+              type="button"
+              className="preset-chip active-preset"
+              style={{ background: '#1e40af', color: '#ffffff', borderColor: '#1e40af' }}
+              onClick={() => applyPreset(import.meta.env?.VITE_API_BASE_URL || 'https://gen-gov-portal.vercel.app')}
+            >
+              Vercel Cloud Production
+            </button>
             <button
               type="button"
               className="preset-chip"
