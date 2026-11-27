@@ -1,10 +1,13 @@
 # Build Debug APK for GenGov AI Android App
 $ErrorActionPreference = "Stop"
 
-if (Test-Path "C:\Program Files\Eclipse Adoptium\jdk-21.0.13.9-hotspot") {
+if (Test-Path "C:\Program Files\Eclipse Adoptium\jdk-21.0.13.9-hotspot\bin\javac.exe") {
     $env:JAVA_HOME = "C:\Program Files\Eclipse Adoptium\jdk-21.0.13.9-hotspot"
     $env:PATH = "C:\Program Files\Eclipse Adoptium\jdk-21.0.13.9-hotspot\bin;$env:PATH"
-} elseif (Test-Path "C:\Program Files\Java\jdk-20") {
+} elseif (Test-Path "C:\Program Files\Android\Android Studio\jbr\bin\javac.exe") {
+    $env:JAVA_HOME = "C:\Program Files\Android\Android Studio\jbr"
+    $env:PATH = "C:\Program Files\Android\Android Studio\jbr\bin;$env:PATH"
+} elseif (Test-Path "C:\Program Files\Java\jdk-20\bin\javac.exe") {
     $env:JAVA_HOME = "C:\Program Files\Java\jdk-20"
     $env:PATH = "C:\Program Files\Java\jdk-20\bin;$env:PATH"
 }
